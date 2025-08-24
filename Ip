@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сюрприз!</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+    .ip-box {
+      margin-top: 2rem;
+      padding: 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-size: 1.5rem;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Сюрприз для тебя! 🎉</h1>
+  <p>А вот и твой секретный интернет‑номер 😏</p>
+  <div class="ip-box" id="ip">Определяем...</div>  <script>
+    fetch("https://api.ipify.org?format=json")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("ip").innerText = "Твой IP: " + data.ip;
+      })
+      .catch(() => {
+        document.getElementById("ip").innerText = "Не удалось узнать IP 😅";
+      });
+  </script></body>
+</html>
